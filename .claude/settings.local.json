@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir c:\\\\Users\\\\Administrator\\\\Downloads\\\\stitch_jamie_s_fried_chicken_experience* *)"
+    ]
+  }
+}

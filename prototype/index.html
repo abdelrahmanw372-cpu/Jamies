@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Jamie's Fried Chicken - Prototype</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&family=Sora:wght@700;800&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-highest": "#333535",
+                        "surface-bright": "#37393a",
+                        "on-primary-container": "#6d5100",
+                        "inverse-surface": "#e2e2e2",
+                        "on-surface": "#e2e2e2",
+                        "on-tertiary-container": "#565555",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "on-error-container": "#ffdad6",
+                        "surface-tint": "#fabd00",
+                        "on-tertiary": "#313030",
+                        "tertiary-fixed": "#e5e2e1",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#333535",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "on-background": "#e2e2e2",
+                        "surface-container-high": "#282a2b",
+                        "on-secondary-fixed-variant": "#930010",
+                        "surface": "#121414",
+                        "primary-fixed-dim": "#fabd00",
+                        "tertiary": "#e9e6e5",
+                        "secondary-container": "#a40213",
+                        "on-primary-fixed": "#261a00",
+                        "on-surface-variant": "#d4c5ab",
+                        "secondary-fixed": "#ffdad6",
+                        "on-primary": "#3f2e00",
+                        "on-primary-fixed-variant": "#5b4300",
+                        "inverse-primary": "#785900",
+                        "primary-fixed": "#ffdf9e",
+                        "inverse-on-surface": "#2f3131",
+                        "primary-container": "#ffc107",
+                        "background": "#121414",
+                        "on-secondary": "#680008",
+                        "secondary": "#ffb3ac",
+                        "on-secondary-fixed": "#410003",
+                        "outline-variant": "#4f4632",
+                        "surface-dim": "#121414",
+                        "surface-container": "#1e2020",
+                        "secondary-fixed-dim": "#ffb3ac",
+                        "primary": "#ffe4af",
+                        "on-secondary-container": "#ffaea6",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1a1c1c",
+                        "surface-container-lowest": "#0c0f0f",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "outline": "#9c8f78",
+                        "tertiary-container": "#cdcaca"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        base: "8px",
+                        "container-max": "1200px",
+                        gutter: "24px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Sora"],
+                        "display-lg": ["Sora"],
+                        "title-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Space Grotesk"],
+                        "headline-lg-mobile": ["Sora"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "700" }],
+                        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "title-md": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+                        "label-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+                        "headline-lg-mobile": ["28px", { lineHeight: "36px", fontWeight: "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #121414;
+            color: #e2e2e2;
+        }
+
+        .glass-card {
+            background: rgba(30, 32, 32, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-nav {
+            background: rgba(30, 32, 32, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .glow-effect {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(250, 189, 0, 0.15) 0%, rgba(18, 18, 18, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .float-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(250, 189, 0, 0.5);
+        }
+
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(255, 228, 175, 0.3);
+        }
+
+        .active-glow {
+            box-shadow: 0 0 15px rgba(255, 228, 175, 0.2);
+        }
+
+        /* Hide scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-lg antialiased min-h-screen overflow-x-hidden">
+    <!-- Ambient Glows -->
+    <div class="fixed inset-0 pointer-events-none z-[-1]">
+        <div class="glow-effect top-[5%] left-[15%]"></div>
+        <div class="glow-effect top-[50%] right-[10%]"></div>
+        <div class="glow-effect bottom-[10%] left-[30%]"></div>
+    </div>
+
+    <!-- Top Navigation (Desktop) -->
+    <nav class="glass-nav fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-container-max rounded-xl border border-white/10 shadow-2xl shadow-primary/20 z-50 hidden md:block">
+        <div class="flex justify-between items-center px-gutter py-4">
+            <a href="#" onclick="showPage('home')" class="font-display-lg text-display-lg font-extrabold text-primary hover:opacity-80 transition-opacity cursor-pointer">
+                Jamie's Fried Chicken
+            </a>
+            <div class="flex gap-8 items-center">
+                <a href="#" onclick="showPage('home')" class="nav-link text-on-surface-variant hover:text-primary transition-colors font-title-md text-title-md hover:bg-white/5 px-3 py-1 rounded-md" data-page="home">Home</a>
+                <a href="#" onclick="showPage('menu')" class="nav-link text-on-surface-variant hover:text-primary transition-colors font-title-md text-title-md hover:bg-white/5 px-3 py-1 rounded-md" data-page="menu">Menu</a>
+                <a href="#" onclick="showPage('locations')" class="nav-link text-on-surface-variant hover:text-primary transition-colors font-title-md text-title-md hover:bg-white/5 px-3 py-1 rounded-md" data-page="locations">Locations</a>
+                <a href="#" onclick="showPage('reviews')" class="nav-link text-on-surface-variant hover:text-primary transition-colors font-title-md text-title-md hover:bg-white/5 px-3 py-1 rounded-md" data-page="reviews">Reviews</a>
+            </div>
+            <div class="flex gap-4 items-center">
+                <a href="tel:15925" class="text-secondary font-headline-lg text-headline-lg hover:scale-95 active:scale-90 transition-transform flex items-center gap-2">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">call</span>
+                    15925
+                </a>
+                <button class="bg-secondary-container text-white px-6 py-2 rounded-lg font-title-md hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-secondary-container/30">
+                    Order Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Header -->
+    <header class="md:hidden fixed top-0 w-full bg-surface-container/90 backdrop-blur-md z-40 border-b border-white/10 glass-card">
+        <div class="flex justify-between items-center px-margin-mobile py-4">
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-extrabold">Jamie's</h1>
+            <button class="bg-secondary-container text-white px-4 py-2 rounded-lg font-title-md">Order</button>
+        </div>
+    </header>
+
+    <main class="pt-20 md:pt-28 pb-margin-desktop">
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero -->
+            <div class="min-h-[80vh] flex items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter items-center w-full">
+                    <div class="flex flex-col space-y-6">
+                        <h1 class="font-display-lg text-display-lg md:text-[64px] md:leading-[72px] text-inverse-surface">
+                            Crispy, Juicy, <span class="text-primary-container text-glow">Unforgettable</span> Fried Chicken
+                        </h1>
+                        <p class="font-title-md text-title-md text-on-surface-variant max-w-lg">
+                            Try our signature Big Jamies, Volcano Cheese, and Fried Chicken Festival. High-energy flavor for the bold.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                            <button onclick="showPage('menu')" class="bg-surface-tint text-on-primary-container px-8 py-4 rounded-lg font-title-md hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-surface-tint/20 flex items-center justify-center gap-2 border border-primary/50">
+                                <span>Explore Menu</span>
+                                <span class="material-symbols-outlined">arrow_forward</span>
+                            </button>
+                            <a href="tel:15925" class="bg-secondary-container text-white px-8 py-4 rounded-lg font-title-md hover:scale-105 active:scale-95 transition-transform shadow-lg shadow-secondary-container/30 flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">call</span>
+                                <span>Call 15925</span>
+                            </a>
+                        </div>
+                        <!-- Quick Tags -->
+                        <div class="flex flex-wrap gap-2 pt-6">
+                            <span class="bg-surface border border-surface-tint text-surface-tint px-3 py-1 rounded-full font-label-sm">Best Seller</span>
+                            <span class="bg-surface border border-secondary text-secondary px-3 py-1 rounded-full font-label-sm flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[14px]">local_fire_department</span> Spicy
+                            </span>
+                            <span class="bg-surface border border-outline text-on-surface-variant px-3 py-1 rounded-full font-label-sm">Family Meal</span>
+                        </div>
+                    </div>
+                    <div class="relative flex justify-center items-center">
+                        <div class="absolute inset-0 bg-primary/10 blur-3xl rounded-full w-3/4 h-3/4 m-auto"></div>
+                        <img alt="Crispy golden-brown fried chicken" class="w-full max-w-md object-contain z-10 float-animation filter drop-shadow-2xl rounded-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx7XTE4cjBmerF5uS3H0VYNgXHd5AvJxyL7bTa_tvTJYjJIDMAcATMjyUMaDmkirrVGN0GKwbec1uHI1vqEoUCyHe82TJpO-3cO0qekah3UtPw6tB4gRiQ0Tamx-eU56GTM6qvIyhw537WGSZ5aufrsiDm8RKgGt5e5XuP2BUHWInNy5HTaFlzT3TTs3mmyQWuHzqNfYRN3SmtP512fSrWDr7J4o4vLk05vlfW9xrXsPe10a-hqFN9eluJsuL0fFcusQ"/>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mt-16">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card p-8 rounded-xl glow-hover transition-all duration-300 hover:-translate-y-2">
+                        <div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary mb-4">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">schedule</span>
+                        </div>
+                        <h3 class="font-title-md text-title-md text-primary-fixed mb-2">24/7 Service</h3>
+                        <p class="font-body-lg text-on-surface-variant text-sm">Late-night cravings or early morning feasts, we're always hot and ready.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-xl glow-hover transition-all duration-300 hover:-translate-y-2">
+                        <div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary mb-4">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_drop</span>
+                        </div>
+                        <h3 class="font-title-md text-title-md text-primary-fixed mb-2">Signature Cheese Drips</h3>
+                        <p class="font-body-lg text-on-surface-variant text-sm">Legendary, rich cheese sauces that perfectly complement every bite.</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-xl glow-hover transition-all duration-300 hover:-translate-y-2">
+                        <div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary mb-4">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+                        </div>
+                        <h3 class="font-title-md text-title-md text-primary-fixed mb-2">Crispy Strips & Mix Meals</h3>
+                        <p class="font-body-lg text-on-surface-variant text-sm">Perfectly seasoned, golden-brown strips designed for sharing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Preview -->
+            <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mt-16">
+                <div class="glass-card rounded-2xl p-8 flex flex-col md:flex-row items-center gap-8">
+                    <div class="flex-1">
+                        <h2 class="font-headline-lg text-headline-lg text-primary mb-4">Find Your Nearest Location</h2>
+                        <p class="text-on-surface-variant mb-6">Three locations serving the best fried chicken in Egypt.</p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-surface-container-highest rounded-full border border-primary/20 text-primary-fixed font-label-sm flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[16px]">location_on</span> Nasr City
+                            </span>
+                            <span class="px-4 py-2 bg-surface-container-highest rounded-full border border-primary/20 text-primary-fixed font-label-sm flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[16px]">location_on</span> Banha
+                            </span>
+                            <span class="px-4 py-2 bg-surface-container-highest rounded-full border border-primary/20 text-primary-fixed font-label-sm flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[16px]">location_on</span> Shebin El Kom
+                            </span>
+                        </div>
+                        <button onclick="showPage('locations')" class="mt-6 bg-secondary-container text-white px-6 py-3 rounded-lg font-title-md hover:scale-105 transition-transform">
+                            View All Locations
+                        </button>
+                    </div>
+                    <div class="flex-1 h-48 md:h-64 relative rounded-xl overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-surface-container to-transparent z-10"></div>
+                        <img class="absolute inset-0 w-full h-full object-cover opacity-60" alt="Location map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJKQVV0cIxlEElgsaDb7Pow9RGp-ioBndomJ4ShqSpCFLwBxnqIKatLOVPW9uGnamNxR7VoRRgySUIVI3CKptg0quYMUdN1RPqbSExso6DAXcnd8IGqQEHTakYWEMaB2M0ngzNIphYiFeaYxxxyJ3WVOYlHx4je9AIHOIQ8YtsA1etaJ9IdQbbCsyA1c_36J6nOh0ICBHzZaCr6NuEgLOhy9hVXwyty63UovMHAV-YSmgMl5FezpOpdkuJU5WhcUsvrQ"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENU PAGE -->
+        <section id="page-menu" class="page-section">
+            <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+                <h1 class="font-display-lg text-display-lg text-primary mb-8">Our Menu</h1>
+
+                <!-- Filter Tabs -->
+                <div class="flex overflow-x-auto gap-4 mb-8 pb-2 no-scrollbar">
+                    <button class="whitespace-nowrap px-6 py-2 rounded-full glass-card border border-primary text-primary font-title-md active-glow">Sandwiches</button>
+                    <button class="whitespace-nowrap px-6 py-2 rounded-full text-on-surface-variant hover:text-primary font-title-md">Meals & Mixes</button>
+                    <button class="whitespace-nowrap px-6 py-2 rounded-full text-on-surface-variant hover:text-primary font-title-md">Rizo</button>
+                    <button class="whitespace-nowrap px-6 py-2 rounded-full text-on-surface-variant hover:text-primary font-title-md">Appetizers & Sides</button>
+                </div>
+
+                <!-- Menu Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="glass-card rounded-xl overflow-hidden group">
+                        <div class="h-64 relative overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Hawian Sandwich" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjOMXuNN4Jwf6NLutib2i9krj-bSFQhLhnfNBp8U9vrpeVca4xfS9PbzFqraXREGWtyTa6ik78kVpBLmr5nzECfh12r2pmWq4EEYwhpyRkVl8t36hkMCWtbhlAkugwkwsyWJz8iClB8Pcmn12Y-fcUwzWm_zIQfFzZwPEntHjrmVfdlxh9IF8t1ckyvWwv9nA1pb3aOP8Ehhbfbs3R2FkmebEgg86EG0_30UPi73MzpwysC1egW56m"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+                            <div class="absolute top-4 right-4 flex flex-col gap-2">
+                                <div class="bg-surface-tint text-on-primary-container px-3 py-1 rounded-full font-label-sm font-bold shadow-lg">Single: 109 LE</div>
+                                <div class="bg-surface-tint text-on-primary-container px-3 py-1 rounded-full font-label-sm font-bold shadow-lg">Double: 165 LE</div>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-headline-lg text-headline-lg text-primary mb-2">Hawian</h3>
+                            <p class="text-on-surface-variant text-sm mb-4">Crispy chicken with cheese, pineapple, Hawaiian sauce, and smoked turkey.</p>
+                            <button class="w-full bg-secondary-container text-white py-2 rounded-lg font-title-md hover:bg-opacity-90 transition-opacity flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined">add_shopping_cart</span> Add
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="glass-card rounded-xl overflow-hidden group">
+                        <div class="h-64 relative overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Big Jamies" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6BqtUeI7QESBoTImWORPqImgWnM-9KiVX5S3-M3PzwvnB7C0I5htgINATWYdGz6Jo0B0adxciEyiRBELQKzNBKifwh3k2dqRF1Oz_Nj98SJEjM-ZYe1qMXI8azJeAbmx-ioZ5a6jr0PmG6E1i9nNWlR-cSUPoreMlPr9ArxCgAL3acc2s0BW0Pohg_qPy0GewBmQpEZalHhFbExAn3u-fBlgt9FQIS8oE9O-T7CxJ52u_MAbjUScS"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+                            <div class="absolute top-4 left-4 bg-secondary-container text-white px-2 py-1 rounded font-label-sm uppercase tracking-wider border border-red-500">New</div>
+                            <div class="absolute top-4 right-4 flex flex-col gap-2">
+                                <div class="bg-surface-tint text-on-primary-container px-3 py-1 rounded-full font-label-sm font-bold shadow-lg">Single: 115 LE</div>
+                                <div class="bg-surface-tint text-on-primary-container px-3 py-1 rounded-full font-label-sm font-bold shadow-lg">Double: 170 LE</div>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-headline-lg text-headline-lg text-primary mb-2">Big Jamies</h3>
+                            <p class="text-on-surface-variant text-sm mb-4">Fried chicken with smoked beef, turkey, big tasty sauce, and cheddar.</p>
+                            <button class="w-full bg-secondary-container text-white py-2 rounded-lg font-title-md hover:bg-opacity-90 transition-opacity flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined">add_shopping_cart</span> Add
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="glass-card rounded-xl overflow-hidden group">
+                        <div class="h-64 relative overflow-hidden">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Hell Chicken" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3ddulfNdQQpIZJ8KmBCo900Ll6_U2KlIJszqFC2aPt0yHMiJfg7cJlVx00U0gWPmW1aRu4qtF5Zro1A6QNVzDKc0BUEW_1iz2e-Q7ioJvwI6xYEdJMMImucqE_ykgHVxBcl97luFBQbbj7ray9oybBjQ4eJUCIxsg60ReH5QUdW52naE0YnsZwJlfL4lP2E3dSvgUMqF4HtmRMzKFv-Oik3xLjM0Y1_osH8I5JmCeYUO-41zaqCei"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+                            <div class="absolute top-4 left-4 bg-secondary-container text-white px-2 py-1 rounded font-label-sm uppercase tracking-wider border border-red-500 flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[16px]">local_fire_department</span> Spicy
+                            </div>
+                            <div class="absolute top-4 right-4 flex flex-col gap-2">
+                                <div class="bg-surface-tint text-on-primary-container px-3 py-1 rounded-full font-label-sm font-bold shadow-lg">Single: 115 LE</div>
+                                <div class="bg-surface-tint text-on-primary-container px-3 py-1 rounded-full font-label-sm font-bold shadow-lg">Double: 170 LE</div>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-headline-lg text-headline-lg text-primary mb-2">Hell Chicken</h3>
+                            <p class="text-on-surface-variant text-sm mb-4">Spicy chicken with cheese sauce, lettuce, Jamie sauce, and smoked turkey.</p>
+                            <button class="w-full bg-secondary-container text-white py-2 rounded-lg font-title-md hover:bg-opacity-90 transition-opacity flex items-center justify-center gap-2">
+                                <span class="material-symbols-outlined">add_shopping_cart</span> Add
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Promo Banner -->
+                <div class="glass-card rounded-xl overflow-hidden mt-8 relative h-48 md:h-64">
+                    <img class="absolute inset-0 w-full h-full object-cover opacity-70" alt="Family Meals" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb7ntlTQ6XH0BTYfVKpcRD9huZa0i13wWtV3Rj6_xBn_Rm92I8EIW-zeQKzkQUp5SyVX21rG3HEBKPI7_z6Lf3kkd9m6U5c8lFLCqNuc2oNMB6pfvZ5T-hXpySlaKTCB6zLOqC6lV54IcmMC2vTL1xHFINzCg1N8t-WBGxF3VkSGuwWbMCOhewCSTT4f1WhbomIMx9KCzdnGyZ6xc0kNeSISMj8GzX0WJqdTrJUBc59BpJZCrYu0guopNI4pglxCRfXQ"/>
+                    <div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent p-6 flex flex-col justify-center">
+                        <h3 class="font-display-lg text-display-lg text-primary mb-2">Family & Mix Meals</h3>
+                        <p class="font-title-md text-on-surface-variant mb-4 max-w-md">Discover our large sharing boxes perfect for gatherings.</p>
+                        <button class="self-start px-6 py-2 border border-primary text-primary rounded-lg font-title-md hover:bg-primary/10 transition-colors">
+                            View All Meals
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LOCATIONS PAGE (Custom Design) -->
+        <section id="page-locations" class="page-section">
+            <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+                <div class="text-center mb-12">
+                    <h1 class="font-display-lg text-display-lg text-primary mb-4">Our Locations</h1>
+                    <p class="font-title-md text-on-surface-variant max-w-2xl mx-auto">
+                        Find Jamie's Fried Chicken across Egypt. Each location offers the same crispy, juicy experience you love.
+                    </p>
+                </div>
+
+                <!-- Location Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <!-- Nasr City -->
+                    <div class="glass-card rounded-xl overflow-hidden group">
+                        <div class="h-48 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary-container/20"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary opacity-50">storefront</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <div class="bg-surface-container/90 backdrop-blur-sm rounded-lg px-4 py-2">
+                                    <span class="font-label-sm text-primary-fixed">Now Open</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-headline-lg text-headline-lg text-primary mb-2">Nasr City</h3>
+                            <p class="text-on-surface-variant text-sm mb-4">The original Jamie's location. Where the crispy journey began.</p>
+
+                            <div class="space-y-3 mb-4">
+                                <div class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">location_on</span>
+                                    <span class="text-sm text-on-surface-variant">Abbas El Akkad Street, Nasr City, Cairo</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+                                    <span class="text-sm text-on-surface-variant">Open 24 Hours</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">phone</span>
+                                    <span class="text-sm text-on-surface-variant">15925</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <button class="flex-1 bg-surface-tint text-on-primary-container py-2 rounded-lg font-title-md text-sm hover:bg-opacity-90 transition-opacity flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-[18px]">directions</span> Directions
+                                </button>
+                                <button class="flex-1 border border-primary text-primary py-2 rounded-lg font-title-md text-sm hover:bg-primary/10 transition-colors flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-[18px]">call</span> Call
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banha -->
+                    <div class="glass-card rounded-xl overflow-hidden group">
+                        <div class="h-48 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-secondary/20 to-primary/20"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary opacity-50">storefront</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <div class="bg-surface-container/90 backdrop-blur-sm rounded-lg px-4 py-2">
+                                    <span class="font-label-sm text-primary-fixed">Now Open</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-headline-lg text-headline-lg text-primary mb-2">Banha</h3>
+                            <p class="text-on-surface-variant text-sm mb-4">Bringing the crunch to the heart of Qalyubia.</p>
+
+                            <div class="space-y-3 mb-4">
+                                <div class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">location_on</span>
+                                    <span class="text-sm text-on-surface-variant">Ahmed Maher Street, Banha, Qalyubia</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+                                    <span class="text-sm text-on-surface-variant">Open 24 Hours</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">phone</span>
+                                    <span class="text-sm text-on-surface-variant">15925</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <button class="flex-1 bg-surface-tint text-on-primary-container py-2 rounded-lg font-title-md text-sm hover:bg-opacity-90 transition-opacity flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-[18px]">directions</span> Directions
+                                </button>
+                                <button class="flex-1 border border-primary text-primary py-2 rounded-lg font-title-md text-sm hover:bg-primary/10 transition-colors flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-[18px]">call</span> Call
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shebin El Kom -->
+                    <div class="glass-card rounded-xl overflow-hidden group">
+                        <div class="h-48 relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-tertiary/20"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-6xl text-primary opacity-50">storefront</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <div class="bg-surface-container/90 backdrop-blur-sm rounded-lg px-4 py-2">
+                                    <span class="font-label-sm text-primary-fixed">Now Open</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-headline-lg text-headline-lg text-primary mb-2">Shebin El Kom</h3>
+                            <p class="text-on-surface-variant text-sm mb-4">The newest crispy destination in Menoufia.</p>
+
+                            <div class="space-y-3 mb-4">
+                                <div class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">location_on</span>
+                                    <span class="text-sm text-on-surface-variant">Taha Hussein Street, Shebin El Kom, Menoufia</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">schedule</span>
+                                    <span class="text-sm text-on-surface-variant">Open 24 Hours</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-primary text-[20px]">phone</span>
+                                    <span class="text-sm text-on-surface-variant">15925</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <button class="flex-1 bg-surface-tint text-on-primary-container py-2 rounded-lg font-title-md text-sm hover:bg-opacity-90 transition-opacity flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-[18px]">directions</span> Directions
+                                </button>
+                                <button class="flex-1 border border-primary text-primary py-2 rounded-lg font-title-md text-sm hover:bg-primary/10 transition-colors flex items-center justify-center gap-2">
+                                    <span class="material-symbols-outlined text-[18px]">call</span> Call
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hotline CTA -->
+                <div class="glass-card rounded-2xl p-8 text-center">
+                    <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-full bg-secondary-container/20 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-secondary-container text-3xl" style="font-variation-settings: 'FILL' 1;">phone_in_talk</span>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-label-sm text-on-surface-variant uppercase tracking-wider">Hotline</p>
+                                <p class="font-display-lg text-secondary text-4xl font-extrabold">15925</p>
+                            </div>
+                        </div>
+                        <div class="h-12 w-px bg-outline-variant hidden md:block"></div>
+                        <p class="text-on-surface-variant max-w-sm">
+                            Order from any location with one number. We deliver fresh, crispy chicken right to your door.
+                        </p>
+                        <a href="tel:15925" class="bg-secondary-container text-white px-8 py-4 rounded-lg font-title-md hover:scale-105 transition-transform shadow-lg shadow-secondary-container/30 flex items-center gap-2">
+                            <span class="material-symbols-outlined">call</span> Call Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS PAGE -->
+        <section id="page-reviews" class="page-section">
+            <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+                <div class="flex flex-col md:flex-row gap-8 items-start">
+                    <!-- Rating Summary -->
+                    <div class="glass-card rounded-xl p-8 w-full md:w-1/3 flex flex-col items-center text-center">
+                        <h2 class="font-headline-lg text-headline-lg mb-2">Review Summary</h2>
+                        <div class="text-[72px] font-display-lg leading-none text-primary mb-2">4.1</div>
+                        <div class="flex gap-1 mb-2">
+                            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="material-symbols-outlined text-outline-variant" style="font-variation-settings: 'FILL' 1;">star_half</span>
+                        </div>
+                        <p class="text-on-surface-variant font-label-sm mb-6">719+ Reviews on Google</p>
+                        <button class="bg-surface text-primary border border-primary px-6 py-3 rounded-lg font-title-md w-full hover:bg-primary hover:text-on-primary transition-colors flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined">rate_review</span> Add review
+                        </button>
+                    </div>
+
+                    <!-- Rating Bars & Reviews -->
+                    <div class="w-full md:w-2/3">
+                        <!-- Progress Bars -->
+                        <div class="glass-card rounded-xl p-6 mb-6">
+                            <div class="flex items-center mb-3">
+                                <span class="w-8 text-right font-label-sm">5</span>
+                                <div class="flex-1 h-2 bg-surface-container-highest rounded-full ml-3 overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full" style="width: 65%;"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center mb-3">
+                                <span class="w-8 text-right font-label-sm">4</span>
+                                <div class="flex-1 h-2 bg-surface-container-highest rounded-full ml-3 overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full" style="width: 20%;"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center mb-3">
+                                <span class="w-8 text-right font-label-sm">3</span>
+                                <div class="flex-1 h-2 bg-surface-container-highest rounded-full ml-3 overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full" style="width: 10%;"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center mb-3">
+                                <span class="w-8 text-right font-label-sm">2</span>
+                                <div class="flex-1 h-2 bg-surface-container-highest rounded-full ml-3 overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full" style="width: 3%;"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="w-8 text-right font-label-sm">1</span>
+                                <div class="flex-1 h-2 bg-surface-container-highest rounded-full ml-3 overflow-hidden">
+                                    <div class="h-full bg-primary rounded-full" style="width: 2%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Popular Mentions -->
+                        <div class="mb-6">
+                            <h3 class="font-title-md text-title-md mb-4">Popular Mentions</h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="bg-surface-container-highest px-4 py-2 rounded-full font-label-sm border border-outline-variant flex items-center gap-2">
+                                    fried chicken <span class="text-on-surface-variant">10</span>
+                                </span>
+                                <span class="bg-surface-container-highest px-4 py-2 rounded-full font-label-sm border border-outline-variant flex items-center gap-2">
+                                    roasted chicken <span class="text-on-surface-variant">3</span>
+                                </span>
+                                <span class="bg-surface-container-highest px-4 py-2 rounded-full font-label-sm border border-outline-variant flex items-center gap-2">
+                                    chicken taste <span class="text-on-surface-variant">3</span>
+                                </span>
+                                <span class="bg-surface-container-highest px-4 py-2 rounded-full font-label-sm border border-outline-variant flex items-center gap-2">
+                                    Coleslaw <span class="text-on-surface-variant">4</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Reviews List -->
+                        <div class="space-y-6">
+                            <article class="glass-card p-6 rounded-xl relative">
+                                <div class="absolute -top-10 -right-10 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+                                <div class="flex items-start gap-4 mb-4">
+                                    <div class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center text-primary font-bold overflow-hidden">
+                                        <img class="w-full h-full object-cover" alt="Mona Rezq" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLR5U5p6_xP9P1iKj8lL8MRp91A-GcGcjMZRDAt1e7MhBapTG7UyF6fkfjUGP-lFrIhzsqN9GNQ8PIJHTOghzTgR6XhRbXoNsSk_qZuzPwohl1BCQYJTbmChOA2q61PnEAWKisFeTJg0SDc_l7wFZPm2ZV3qoWGSNNZ_aTyWxNZ806nNH8flRPd2-p2F3YCiF8dwPWBoIhg9OXSMW7Ltjf8gNuqRGhH3GuvaQyxOmjOPlAGS2kIfdY"/>
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-title-md text-inverse-surface">Mona Rezq</h4>
+                                        <div class="flex items-center gap-2 text-on-surface-variant font-label-sm">
+                                            <span class="material-symbols-outlined text-sm text-primary">local_activity</span>
+                                            Local Guide · 10 reviews in Banha
+                                        </div>
+                                    </div>
+                                    <span class="text-on-surface-variant font-label-sm">5 years ago</span>
+                                </div>
+                                <div class="flex gap-1 mb-4">
+                                    <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined text-outline-variant text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                </div>
+                                <p class="text-on-surface mb-4">Love it so much, nice place and tasty food. Didn't feel comfortable eating double sandwiches 😄</p>
+                                <button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-sm">
+                                    <span class="material-symbols-outlined">thumb_up</span> Helpful (2)
+                                </button>
+                            </article>
+
+                            <article class="glass-card p-6 rounded-xl">
+                                <div class="flex items-start gap-4 mb-4">
+                                    <div class="w-12 h-12 rounded-full bg-surface-bright flex items-center justify-center text-primary font-bold">
+                                        MM
+                                    </div>
+                                    <div class="flex-1">
+                                        <h4 class="font-title-md text-inverse-surface">Mohamed Mabrouk</h4>
+                                        <div class="flex items-center gap-2 text-on-surface-variant font-label-sm">
+                                            <span class="material-symbols-outlined text-sm text-primary">local_activity</span>
+                                            Local Guide · 119 reviews in Banha
+                                        </div>
+                                    </div>
+                                    <span class="text-on-surface-variant font-label-sm">6 years ago</span>
+                                </div>
+                                <div class="flex gap-1 mb-4">
+                                    <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                                </div>
+                                <p class="text-on-surface mb-4">Very delicious fried broasted chicken and the Jalapeno cheese fries were also great.</p>
+                                <button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-sm">
+                                    <span class="material-symbols-outlined">thumb_up</span> Helpful
+                                </button>
+                            </article>
+                        </div>
+
+                        <button class="mt-8 w-full bg-surface text-primary border border-primary px-8 py-3 rounded-lg font-title-md hover:bg-primary hover:text-on-primary transition-colors flex items-center justify-center gap-2">
+                            Load More Reviews <span class="material-symbols-outlined">expand_more</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant mt-16">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 px-margin-desktop py-margin-desktop max-w-container-max mx-auto">
+            <div class="col-span-1 md:col-span-2">
+                <div class="font-headline-lg text-headline-lg text-primary mb-2">Jamie's Fried Chicken</div>
+                <p class="text-on-surface-variant text-sm mb-4 max-w-md">
+                    Delivering premium crunch and unmatched flavor across Egypt. Order now and experience the difference.
+                </p>
+                <p class="text-on-surface-variant text-sm">© 2024 Jamie's Fried Chicken. All Rights Reserved.</p>
+            </div>
+            <div>
+                <h4 class="font-title-md text-primary mb-4">Locations</h4>
+                <div class="space-y-2">
+                    <a href="#" onclick="showPage('locations')" class="block text-on-surface-variant hover:text-secondary transition-colors text-sm">Nasr City</a>
+                    <a href="#" onclick="showPage('locations')" class="block text-on-surface-variant hover:text-secondary transition-colors text-sm">Banha</a>
+                    <a href="#" onclick="showPage('locations')" class="block text-on-surface-variant hover:text-secondary transition-colors text-sm">Shebin El Kom</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-title-md text-primary mb-4">Connect</h4>
+                <div class="space-y-2">
+                    <a href="tel:15925" class="flex items-center gap-2 text-primary hover:text-secondary transition-colors text-sm">
+                        <span class="material-symbols-outlined text-[18px]">call</span> Hotline: 15925
+                    </a>
+                    <a href="#" class="flex items-center gap-2 text-on-surface-variant hover:text-secondary transition-colors text-sm">
+                        <span class="material-symbols-outlined text-[18px]">thumb_up</span> Facebook
+                    </a>
+                    <a href="#" class="flex items-center gap-2 text-on-surface-variant hover:text-secondary transition-colors text-sm">
+                        <span class="material-symbols-outlined text-[18px]">photo_camera</span> Instagram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="md:hidden fixed bottom-0 w-full bg-surface-container-highest border-t border-outline-variant z-50">
+        <div class="flex justify-around items-center py-3">
+            <a href="#" onclick="showPage('home')" class="mobile-nav-link flex flex-col items-center text-on-surface-variant" data-page="home">
+                <span class="material-symbols-outlined">home</span>
+                <span class="font-label-sm text-xs mt-1">Home</span>
+            </a>
+            <a href="#" onclick="showPage('menu')" class="mobile-nav-link flex flex-col items-center text-on-surface-variant" data-page="menu">
+                <span class="material-symbols-outlined">restaurant_menu</span>
+                <span class="font-label-sm text-xs mt-1">Menu</span>
+            </a>
+            <a href="#" onclick="showPage('locations')" class="mobile-nav-link flex flex-col items-center text-on-surface-variant" data-page="locations">
+                <span class="material-symbols-outlined">location_on</span>
+                <span class="font-label-sm text-xs mt-1">Locations</span>
+            </a>
+            <a href="#" onclick="showPage('reviews')" class="mobile-nav-link flex flex-col items-center text-on-surface-variant" data-page="reviews">
+                <span class="material-symbols-outlined">reviews</span>
+                <span class="font-label-sm text-xs mt-1">Reviews</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show selected page
+            document.getElementById('page-' + pageName).classList.add('active');
+
+            // Update desktop nav
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+                link.classList.add('text-on-surface-variant');
+            });
+            const activeLink = document.querySelector('.nav-link[data-page="' + pageName + '"]');
+            if (activeLink) {
+                activeLink.classList.remove('text-on-surface-variant');
+                activeLink.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+            }
+
+            // Update mobile nav
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.classList.remove('text-primary');
+                link.classList.add('text-on-surface-variant');
+            });
+            const activeMobileLink = document.querySelector('.mobile-nav-link[data-page="' + pageName + '"]');
+            if (activeMobileLink) {
+                activeMobileLink.classList.remove('text-on-surface-variant');
+                activeMobileLink.classList.add('text-primary');
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize with home page active
+        showPage('home');
+    </script>
+</body>
+</html>
